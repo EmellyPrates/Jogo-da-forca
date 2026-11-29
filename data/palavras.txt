@@ -1,7 +1,7 @@
 PRIVACIDADE;Controle sobre quais dados pessoais você compartilha
 ALGORITMO;Sequência de passos que o sistema segue para resolver algo
 DEEPFAKE;Vídeo ou áudio falso criado por IA imitando uma pessoa
-VIES;Tendência injusta aprendida a partir de dados enviesados
+VIES;Tendência injusta que a IA aprende a partir dos dados
 TRANSPARENCIA;Saber como e por que a IA chegou a uma resposta
 ALUCINACAO;Quando a IA inventa uma informação com muita confiança
 DESINFORMACAO;Conteúdo falso espalhado, muitas vezes de forma automática
@@ -10,3 +10,47 @@ CONFIABILIDADE;Qualidade de um sistema que acerta de forma consistente
 ETICA;Princípios sobre o que é certo ao criar e usar tecnologia
 SUPERVISAO;Pessoa que revisa e confirma o que a IA sugere
 VERIFICACAO;Conferir uma informação antes de acreditar nela
+DADOS;Informações que alimentam e treinam um sistema de IA
+ROBO;Máquina programada para executar tarefas automaticamente
+CHATBOT;Programa que conversa com pessoas por texto ou voz
+TREINAMENTO;Fase em que o modelo aprende com muitos exemplos
+MODELO;Resultado do treinamento, usado para fazer previsões
+NEURONIO;Unidade básica de uma rede neural artificial
+PROMPT;Instrução ou pergunta que você envia para a IA
+SENHA;Segredo que protege sua conta contra acessos indevidos
+PHISHING;Golpe que tenta roubar dados com mensagens falsas
+CRIPTOGRAFIA;Técnica que embaralha dados para só o destino ler
+AUTENTICACAO;Processo de comprovar quem você realmente é
+VAZAMENTO;Exposição indevida de dados que deveriam ser privados
+CONSENTIMENTO;Permissão clara para usar seus dados pessoais
+LGPD;Lei brasileira de proteção de dados pessoais (sigla)
+DISCRIMINACAO;Tratamento injusto que a IA pode repetir dos dados
+EXPLICABILIDADE;Capacidade de justificar as decisões de uma IA
+RESPONSABILIDADE;Dever de responder pelos efeitos do uso da IA
+AUDITORIA;Exame independente para checar se o sistema é justo
+FALHA;Problema que faz o sistema agir de forma inesperada
+ERRO;Resultado incorreto que exige atenção e conferência
+CONFIANCA;Segurança que damos a um sistema, e que deve ser medida
+CHECAGEM;Hábito de conferir fatos em fontes confiáveis
+FONTE;Origem de uma informação, importante para validar
+FAKENEWS;Notícia falsa feita para parecer verdadeira
+PLAGIO;Copiar o trabalho de outra pessoa sem dar o crédito
+AUTORIA;Reconhecer quem criou um texto, imagem ou código
+DIREITOS;Garantias das pessoas diante do uso de tecnologia
+AUTOMACAO;Uso de software ou máquinas para fazer tarefas sozinhos
+PREVISAO;Palpite calculado pelo modelo sobre algo que vai acontecer
+APRENDIZADO;Capacidade de melhorar com a experiência e os dados
+CLASSIFICACAO;Tarefa de colocar itens em categorias, como spam ou não
+RECONHECIMENTO;Identificar rostos, vozes ou objetos em imagens e sons
+VIGILANCIA;Monitoramento constante de pessoas, ligado à privacidade
+ANONIMATO;Estar sem identificação, protegendo quem você é
+RASTREAMENTO;Acompanhamento das suas atividades na internet
+HUMANO;Quem deve ter a palavra final em decisões importantes
+ATENCAO;Cuidado necessário antes de aceitar o que a IA diz
+VALIDACAO;Checar se o resultado está correto antes de usar
+CONTEXTO;Informação ao redor que ajuda a entender a resposta
+LIMITES;Fronteiras do que uma IA consegue fazer bem
+DEPENDENCIA;Confiar tanto na IA que se deixa de pensar por conta própria
+PRECISAO;Quão perto o resultado está da resposta correta
+TESTE;Etapa que verifica se o sistema funciona como esperado
+MONITORAMENTO;Acompanhar o sistema depois de pronto para achar falhas

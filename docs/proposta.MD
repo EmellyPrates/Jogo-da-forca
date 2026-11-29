@@ -124,14 +124,28 @@ Liste até três funcionalidades extras para implementar somente depois que a ve
 
 ## 15. Atualizações do planejamento
 
-Registro das decisões tomadas ao transformar a proposta em uma versão executável. O escopo continua o mesmo; o que mudou foram detalhes que a proposta deixava em aberto.
+Registro das decisões tomadas ao transformar a proposta em um jogo executável. As regras principais continuam as mesmas; o que mudou foram detalhes que estavam em aberto e duas melhorias da seção 14 que já foram implementadas.
 
-- **Pontuação:** cada letra certa vale 10 pontos por chute (não por ocorrência da letra na palavra).
+**Regras e controles**
+
+- **Pontuação:** cada letra certa vale 10 pontos por chute (não por ocorrência da letra), multiplicados pelo nível.
 - **Conferir a IA (TAB):** revela se a sugestão atual está certa ou errada, custa 5 pontos e só pode ser feito uma vez por sugestão. A pontuação nunca fica negativa.
-- **Frequência de erro da IA:** a IA erra em cerca de 30% das sugestões (valor em `CHANCE_IA_ERRAR`, em `src/config.py`), e nunca sugere uma letra já usada.
-- **Controles extras:** ENTER também avança para a próxima palavra, e R reinicia a partida depois da vitória ou da derrota.
-- **Palavras:** ficam em `data/palavras.txt` no formato `PALAVRA;dica`, sem acentos, para que as letras A a Z do teclado sejam suficientes. São sorteadas 5 por partida.
-- **Visual:** o boneco e a forca são desenhados com formas do Pygame; a spritesheet do template não é usada nesta etapa.
-- **Recorde:** é salvo ao terminar a partida (vitória ou derrota) e ao sair com ESC.
-- **Melhorias:** continuam previstas tela inicial, ranking e sons (seção 14).
+- **Controles extras:** ENTER também avança para a próxima palavra; R reinicia, M volta ao menu e TAB abre o ranking depois da vitória ou da derrota. ESC sai do jogo (e fecha o ranking quando ele está aberto).
+- **Palavras:** 56 palavras em `data/palavras.txt`, no formato `PALAVRA;dica`, sem acentos para que as letras A a Z do teclado sejam suficientes. São sorteadas 5 por partida.
 
+**Novidades desta etapa**
+
+- **Tela inicial (melhoria 1 da seção 14, feita):** o jogador digita o nome (até 12 caracteres) e escolhe o nível antes de jogar.
+- **Ranking (melhoria 2 da seção 14, feita):** os 10 melhores resultados ficam salvos em `data/ranking.txt` com nome, pontos e nível, e podem ser vistos pelo menu (TAB) ou ao fim de cada partida. Só entram partidas que terminam em vitória ou derrota, com pelo menos 1 ponto.
+- **Níveis e tempo (novo):** há um cronômetro por palavra. Se o tempo acaba, o jogador perde a partida. Os níveis mudam o tempo, a frequência de erro da IA, o tamanho das palavras e o multiplicador de pontos:
+
+| Nível | Tempo por palavra | IA erra | Tamanho das palavras | Pontos |
+|---|---|---|---|---|
+| Fácil | 90 s | 15% | 4 a 9 letras | x1 |
+| Médio | 60 s | 30% | 4 a 14 letras | x2 |
+| Difícil | 40 s | 45% | 9 letras ou mais | x3 |
+
+- **Bônus de tempo (novo):** ao descobrir uma palavra, o jogador ganha 1 ponto para cada 5 segundos que sobraram no relógio.
+- **Visual:** nova interface com fundo em degradê, painéis, IA representada por um robô que muda de expressão ao conferir a sugestão, teclado na tela mostrando letras certas e erradas, barra de tempo e a forca desenhada com formas do Pygame (a spritesheet do template não é usada).
+- **Recorde:** continua em `data/recorde.txt` e é salvo ao terminar a partida e ao sair com ESC.
+- **Melhoria que continua pendente:** sons de acerto e erro (melhoria 3 da seção 14).

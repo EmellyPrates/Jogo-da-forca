@@ -4,7 +4,7 @@ Esta pasta concentra documentos de planejamento e apoio ao projeto.
 
 ## Arquivos
 
-- `proposta.MD`: .
+- `proposta.MD`: proposta do jogo IA FORC-A, com a seção 15 registrando as atualizações de planejamento.
 
 ## Sugestoes de uso
 

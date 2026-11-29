@@ -1,3 +1,4 @@
+import math
 import random
 
 
@@ -75,3 +76,47 @@ def sugestao_esta_certa(sugestao, palavra):
 
 def cobrar_conferencia(pontos, custo):
     return limitar_valor(pontos - custo, 0, pontos)
+
+
+def filtrar_palavras_por_nivel(palavras, minimo, maximo):
+    return [item for item in palavras if minimo <= len(item[0]) <= maximo]
+
+
+def montar_palavras_da_partida(palavras, nivel, quantidade, rng=random):
+    candidatas = filtrar_palavras_por_nivel(palavras, nivel["min_letras"], nivel["max_letras"])
+
+    if len(candidatas) < quantidade:
+        candidatas = palavras
+
+    return sortear_palavras(candidatas, quantidade, rng)
+
+
+def calcular_bonus_tempo(tempo_restante, segundos_por_bonus):
+    return int(max(tempo_restante, 0) // segundos_por_bonus)
+
+
+def formatar_tempo(segundos):
+    total = max(math.ceil(segundos), 0)
+    return f"{total // 60}:{total % 60:02d}"
+
+
+def caractere_nome_valido(caractere):
+    return len(caractere) == 1 and (caractere.isalnum() or caractere == " ")
+
+
+def nome_valido(nome):
+    return len(nome.strip()) > 0
+
+
+def inserir_no_ranking(ranking, nome, pontos, nivel, limite):
+    if pontos <= 0:
+        return list(ranking), None
+
+    novo = sorted(ranking, key=lambda entrada: -entrada[1])
+    posicao = sum(1 for entrada in novo if entrada[1] >= pontos)
+    novo.insert(posicao, (nome, pontos, nivel))
+
+    if posicao >= limite:
+        return novo[:limite], None
+
+    return novo[:limite], posicao

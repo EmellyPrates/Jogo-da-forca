@@ -126,3 +126,116 @@ def test_carregar_palavras_le_formato_palavra_e_dica(tmp_path):
 
 def test_carregar_palavras_arquivo_inexistente(tmp_path):
     assert carregar_palavras(str(tmp_path / "nao_existe.txt")) == []
+
+
+from src.funcoes import (
+    filtrar_palavras_por_nivel,
+    montar_palavras_da_partida,
+    calcular_bonus_tempo,
+    formatar_tempo,
+    caractere_nome_valido,
+    nome_valido,
+    inserir_no_ranking,
+)
+from src.dados import carregar_ranking, salvar_ranking
+from src.config import NIVEIS
+
+PALAVRAS_TESTE = [
+    ("ETICA", "a"),
+    ("DADOS", "b"),
+    ("ROBO", "c"),
+    ("MODELO", "d"),
+    ("SENHA", "e"),
+    ("PRIVACIDADE", "f"),
+    ("TRANSPARENCIA", "g"),
+]
+
+
+def test_filtrar_palavras_por_nivel_usa_tamanho_da_palavra():
+    resultado = filtrar_palavras_por_nivel(PALAVRAS_TESTE, 9, 20)
+    assert [p for p, _ in resultado] == ["PRIVACIDADE", "TRANSPARENCIA"]
+
+
+def test_montar_palavras_usa_todas_quando_o_filtro_tem_poucas():
+    nivel = NIVEIS[2]
+    resultado = montar_palavras_da_partida(PALAVRAS_TESTE, nivel, 5, rng=random.Random(1))
+    assert len(resultado) == 5
+
+
+def test_montar_palavras_respeita_o_filtro_quando_ha_o_suficiente():
+    nivel = NIVEIS[0]
+    resultado = montar_palavras_da_partida(PALAVRAS_TESTE, nivel, 5, rng=random.Random(1))
+    assert all(4 <= len(p) <= 9 for p, _ in resultado)
+
+
+def test_niveis_ficam_mais_dificeis():
+    tempos = [n["tempo"] for n in NIVEIS]
+    chances = [n["chance_erro"] for n in NIVEIS]
+    assert tempos == sorted(tempos, reverse=True)
+    assert chances == sorted(chances)
+
+
+def test_calcular_bonus_tempo():
+    assert calcular_bonus_tempo(47, 5) == 9
+    assert calcular_bonus_tempo(0, 5) == 0
+    assert calcular_bonus_tempo(-3, 5) == 0
+
+
+def test_formatar_tempo():
+    assert formatar_tempo(90) == "1:30"
+    assert formatar_tempo(59.2) == "1:00"
+    assert formatar_tempo(0) == "0:00"
+
+
+def test_nome_e_caracteres_validos():
+    assert nome_valido("Vic") is True
+    assert nome_valido("   ") is False
+    assert caractere_nome_valido("a") is True
+    assert caractere_nome_valido("ç") is True
+    assert caractere_nome_valido(" ") is True
+    assert caractere_nome_valido(";") is False
+    assert caractere_nome_valido("") is False
+
+
+def test_inserir_no_ranking_ordena_por_pontos():
+    ranking = [("Ana", 50, "Fácil"), ("Bia", 30, "Médio")]
+    novo, posicao = inserir_no_ranking(ranking, "Caio", 40, "Difícil", 10)
+    assert [e[0] for e in novo] == ["Ana", "Caio", "Bia"]
+    assert posicao == 1
+
+
+def test_inserir_no_ranking_empate_fica_atras_de_quem_chegou_antes():
+    ranking = [("Ana", 50, "Fácil")]
+    novo, posicao = inserir_no_ranking(ranking, "Bia", 50, "Fácil", 10)
+    assert [e[0] for e in novo] == ["Ana", "Bia"]
+    assert posicao == 1
+
+
+def test_inserir_no_ranking_respeita_o_limite():
+    ranking = [("A", 50, "Fácil"), ("B", 40, "Fácil")]
+    novo, posicao = inserir_no_ranking(ranking, "C", 10, "Fácil", 2)
+    assert len(novo) == 2
+    assert posicao is None
+
+
+def test_inserir_no_ranking_ignora_zero_pontos():
+    novo, posicao = inserir_no_ranking([], "Ana", 0, "Fácil", 10)
+    assert novo == []
+    assert posicao is None
+
+
+def test_ranking_salva_e_carrega(tmp_path):
+    arquivo = str(tmp_path / "ranking.txt")
+    ranking = [("Ana", 80, "Difícil"), ("Bia", 20, "Fácil")]
+    salvar_ranking(arquivo, ranking)
+    assert carregar_ranking(arquivo) == ranking
+
+
+def test_carregar_ranking_ignora_linhas_invalidas(tmp_path):
+    arquivo = tmp_path / "ranking.txt"
+    arquivo.write_text("Ana;50;Fácil\nlinha ruim\nBia;abc;Médio\nCaio;70;Médio\n", encoding="utf-8")
+    assert carregar_ranking(str(arquivo)) == [("Caio", 70, "Médio"), ("Ana", 50, "Fácil")]
+
+
+def test_carregar_ranking_arquivo_inexistente(tmp_path):
+    assert carregar_ranking(str(tmp_path / "nao_existe.txt")) == []

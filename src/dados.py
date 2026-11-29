@@ -40,3 +40,31 @@ def carregar_palavras(caminho_arquivo):
         return []
 
     return palavras
+
+
+def carregar_ranking(caminho_arquivo):
+    ranking = []
+
+    try:
+        with open(caminho_arquivo, "r", encoding="utf-8") as arquivo:
+            for linha in arquivo:
+                partes = linha.strip().split(";")
+
+                if len(partes) != 3:
+                    continue
+
+                nome, pontos, nivel = partes
+
+                if pontos.isdigit():
+                    ranking.append((nome, int(pontos), nivel))
+
+    except FileNotFoundError:
+        return []
+
+    return sorted(ranking, key=lambda entrada: -entrada[1])
+
+
+def salvar_ranking(caminho_arquivo, ranking):
+    with open(caminho_arquivo, "w", encoding="utf-8") as arquivo:
+        for nome, pontos, nivel in ranking:
+            arquivo.write(f"{nome};{pontos};{nivel}\n")
